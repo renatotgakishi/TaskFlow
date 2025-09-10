@@ -1,0 +1,25 @@
+@ApiService_HostAddress = http://localhost:5568
+
+### Criar nova tarefa
+POST {{ApiService_HostAddress}}/tarefas
+Content-Type: application/json
+
+{
+  "descricao": "Enviar e-mail",
+  "nomeDaAcao": "SendEmailAllCliente",
+  "tipoDeExecucao": "MetodoLocal",
+  "tipoDeAgendamento": "Unico",
+  "dataHoraExecucao": "2025-09-09T15:00:00",
+  "parametrosJson": "{\"Segmento\":\"Premium\",\"Assunto\":\"Promoção\"}"
+}
+
+### Listar tarefas
+GET {{ApiService_HostAddress}}/tarefas
+Accept: application/json
+
+### Consultar tarefa por ID
+GET {{ApiService_HostAddress}}/tarefas/{{id}}
+Accept: application/json
+
+### Executar tarefa manualmente
+POST {{ApiService_HostAddress}}/tarefas/{{id}}/executar

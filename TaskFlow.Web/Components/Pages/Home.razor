@@ -1,0 +1,27 @@
+﻿@page "/"
+@using System.Text.Json
+@rendermode InteractiveServer
+
+@inject TarefaApiClient TarefaApi
+
+<button @onclick="AgendarTarefa">Agendar</button>
+
+@code {
+    private async Task AgendarTarefa()
+    {
+       
+        var tarefa = new
+        {
+            descricao = "Teste via Blazor",
+            nomeDaAcao = "SendEmailAllCliente",
+            tipoDeExecucao = "MetodoLocal",
+            tipoDeAgendamento = "Unico",
+            dataHoraExecucao = DateTime.Now.AddMinutes(5),
+            parametrosJson = "{\"Segmento\":\"Premium\"}"
+        };
+        Console.WriteLine(JsonSerializer.Serialize(tarefa));
+
+        var id = await TarefaApi.AgendarTarefaAsync(tarefa);
+        var mensagem = id is not null ? $"✅ Tarefa criada: {id}" : "❌ Falha ao agendar";
+    }
+}
